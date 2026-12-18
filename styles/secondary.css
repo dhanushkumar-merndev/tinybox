@@ -1,0 +1,306 @@
+/* Studio features and the two customer guides */
+.paper-page,
+.paper-policy {
+  --paper-gap: clamp(32px, 5.6vw, 88px);
+  --paper-serif: var(--font-cormorant), Georgia, serif;
+  padding-block: clamp(40px, 5.2vw, 80px) var(--section-gap);
+  color: var(--primary);
+  overflow-wrap: anywhere;
+}
+
+.paper-spread,
+.paper-notes,
+.paper-policy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--paper-gap);
+}
+
+.paper-spread {
+  align-items: center;
+}
+
+.paper-intro > .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--maroon-soft);
+}
+
+.paper-intro h1 {
+  margin-block: 16px 24px;
+  font-size: clamp(2.875rem, 2.1rem + 3.1vw, 5.25rem);
+  line-height: 1.02;
+}
+
+.paper-intro > p:not(.eyebrow, .paper-signature, .paper-small),
+.paper-notes ol p,
+.paper-policy__text {
+  color: var(--muted-foreground);
+  font-size: clamp(1rem, .91rem + .2vw, 1.125rem);
+  line-height: 1.75;
+}
+
+.paper-intro > p {
+  max-width: 52ch;
+}
+
+.paper-intro p + p,
+.paper-policy__text p + p {
+  margin-top: 16px;
+}
+
+.paper-intro .paper-signature {
+  margin-top: 24px;
+  font: italic 500 clamp(1.875rem, 2.8vw, 2.625rem)/1.15 var(--paper-serif);
+}
+
+.paper-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-top: 28px;
+}
+
+.paper-actions a {
+  min-height: 48px;
+  text-align: center;
+}
+
+.paper-actions .link-underline {
+  display: inline-flex;
+  align-items: center;
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.paper-small {
+  display: block;
+  margin-top: 12px;
+  font: 400 var(--text-small)/1.5 var(--font-montserrat), system-ui, sans-serif;
+  color: var(--muted-foreground);
+}
+
+/* Keep all three instant prints in frame and crop the wrapping image to the gift. */
+.paper-photo > div {
+  position: relative;
+  aspect-ratio: 1250 / 825;
+  background: var(--blush-surface);
+  overflow: hidden;
+  border-radius: var(--radius-image);
+}
+
+.paper-photo img {
+  object-fit: cover;
+}
+
+.paper-spread--contact .paper-photo img {
+  object-position: 80% center;
+}
+
+.paper-photo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: var(--text-small);
+}
+
+.paper-notes {
+  margin-top: var(--section-gap);
+  padding-top: clamp(32px, 4vw, 64px);
+  border-top: 1px solid var(--input-border);
+}
+
+.paper-notes h2 {
+  font-size: clamp(2.25rem, 1.4rem + 2.5vw, 4rem);
+  line-height: 1.04;
+}
+
+.paper-notes li + li {
+  border-top: 1px solid var(--border);
+}
+
+.paper-notes ol li {
+  display: grid;
+  grid-template-columns: 2.5ch minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 48px);
+  padding-block: 24px;
+}
+
+.paper-notes ol li:first-child {
+  padding-top: 0;
+}
+
+.paper-notes ol li:last-child {
+  padding-bottom: 0;
+}
+
+.paper-notes ol li > span,
+.paper-policy nav span {
+  font: italic 500 1.5rem/1.5 var(--paper-serif);
+  color: var(--maroon-soft);
+}
+
+.paper-notes ol p {
+  margin-top: 8px;
+}
+
+.paper-contacts a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  padding-block: 20px;
+}
+
+.paper-contacts .eyebrow {
+  grid-column: 1 / -1;
+}
+
+.paper-address {
+  font: 500 clamp(1.625rem, 1.2rem + 1vw, 2.25rem)/1.15 var(--paper-serif);
+}
+
+.paper-address .paper-small {
+  margin-top: 6px;
+}
+
+.paper-contacts a:hover .paper-address,
+.paper-policy nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.paper-letter {
+  display: grid;
+  aspect-ratio: 1.32;
+  place-items: center;
+  color: var(--gold);
+  background: var(--primary);
+  outline: 1px solid color-mix(in srgb, var(--gold) 52%, transparent);
+  outline-offset: -12px;
+}
+
+.paper-letter svg {
+  width: 75%;
+}
+
+.paper-policy nav {
+  display: grid;
+  margin-top: 28px;
+}
+
+.paper-policy nav a {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  border-bottom: 1px solid var(--border);
+  font-size: .9375rem;
+  font-weight: 500;
+}
+
+.paper-policy nav span {
+  min-width: 2ch;
+  font-size: 1.25rem;
+}
+
+.paper-policy__text {
+  max-width: var(--prose-max);
+}
+
+.paper-policy__text h2 {
+  color: var(--primary);
+  font-size: clamp(2rem, 1.5rem + 1.1vw, 2.625rem);
+  margin-bottom: 16px;
+}
+
+.paper-policy__text p a {
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.paper-policy__text section + section {
+  margin-top: 40px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.paper-policy table {
+  width: 100%;
+  margin-bottom: 16px;
+  text-align: left;
+  font-size: clamp(.875rem, .75rem + .3vw, 1rem);
+  line-height: 1.55;
+}
+
+.paper-policy tr {
+  border-block: 1px solid var(--border);
+}
+
+.paper-policy :is(th, td) {
+  padding-block: 16px;
+  vertical-align: top;
+}
+
+.paper-policy th {
+  width: 43%;
+  padding-right: 12px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@media (max-width: 479px) {
+  .paper-actions { flex-direction: column; }
+  .paper-actions a { justify-content: center; width: 100%; }
+  .paper-contacts a { padding-block: 16px; }
+}
+
+@media (min-width: 640px) {
+  .paper-contacts a {
+    grid-template-columns: 7rem minmax(0, 1fr) auto;
+  }
+  .paper-contacts .eyebrow {
+    grid-column: auto;
+    padding-top: 6px;
+  }
+}
+
+@media (min-width: 900px) {
+  .paper-spread {
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  }
+  .paper-spread--contact,
+  .paper-spread--reviews {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .paper-spread--contact .paper-photo {
+    grid-area: 1 / 1;
+  }
+  .paper-spread--contact .paper-photo > div {
+    aspect-ratio: 1.18;
+  }
+  .paper-notes,
+  .paper-policy {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    align-items: start;
+  }
+  .paper-policy nav { max-width: 24rem; }
+  .paper-policy .paper-intro h1 { font-size: clamp(3rem, 5.2vw, 5rem); }
+  .paper-policy__text section + section {
+    margin-top: 48px;
+    padding-top: 48px;
+  }
+}
+
+@media (min-width: 900px) and (min-height: 740px) {
+  .paper-policy .paper-intro {
+    position: sticky;
+    top: calc(var(--header-h) + 40px);
+  }
+}

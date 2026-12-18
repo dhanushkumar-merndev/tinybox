@@ -1,0 +1,79 @@
+/*
+ * Tinybox design tokens, based on the official business card in References/.
+ * Contrast (WCAG): ink/paper 15.0:1, muted/paper 6.3:1, ivory/wine 12.5:1,
+ * blush/wine 10.1:1, gold/wine 7.8:1, input border/paper 3.9:1.
+ * Reserve champagne accents for dark surfaces.
+ */
+:root {
+  /* Light editorial surfaces */
+  --background: #f8f5ef; /* ivory paper */
+  --surface: #fffdf9;
+  --foreground: #261e21; /* wine-tinted ink */
+  --muted-foreground: #64575a;
+  --border: #e4dad3; /* decorative separators */
+  --input-border: #8a777c; /* visible form controls (3:1 non-text) */
+
+  /* Brand */
+  --primary: #5c1b2f; /* deep wine maroon */
+  --primary-hover: #411221;
+  --primary-foreground: var(--background);
+  --maroon-soft: #864158; /* semicircle motif */
+  --blush: #eadbd4; /* secondary text on maroon */
+  --blush-surface: #f0e9e2; /* warm, low-saturation product art backdrop */
+  --gold: #ddc18c; /* champagne accents on maroon */
+
+  /* States */
+  --focus: var(--primary);
+  --focus-on-dark: var(--gold);
+  --destructive: #a12626;
+  --success: #326442;
+
+  /* Spacing — 4px base scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Semantic spacing */
+  --gutter: clamp(18px, 5.5vw, 80px);
+  --section-gap: clamp(48px, 6.5vw, 96px);
+  --content-max: 1440px;
+  --prose-max: 720px;
+  --header-h: 78px;
+
+  /* Radius */
+  --radius-image: 2px;
+  --radius-control: 4px;
+  --radius-dialog: 8px;
+
+  /* Fluid type scale (mobile → desktop) */
+  --text-display: clamp(2.75rem, 1.6rem + 5vw, 5.5rem); /* 44 → 88 */
+  --text-h1: clamp(2.375rem, 1.7rem + 2.8vw, 4rem); /* 38 → 64 */
+  --text-h2: clamp(1.875rem, 1.45rem + 1.8vw, 3rem); /* 30 → 48 */
+  --text-h3: clamp(1.5rem, 1.3rem + 0.85vw, 2rem); /* 24 → 32 */
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem); /* 16 → 18 */
+  --text-small: 0.875rem;
+  --text-eyebrow: 0.75rem;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-drawer: 240ms;
+  --duration-reveal: 400ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-drawer: 0ms;
+    --duration-reveal: 0ms;
+  }
+}

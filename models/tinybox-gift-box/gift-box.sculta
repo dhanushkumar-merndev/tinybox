@@ -1,0 +1,62 @@
+# Tinybox | keepsake box, fitted lid and satin bow
+# Sculta-Pipe 0.4.7. Closed assembly in millimetres, Z up, front at -Y.
+# sculta eval --scene --strict --critique --out gift-box.glb,gift-box.step --draw gift-box.svg gift-box.sculta
+# sculta render --scene --camera camera.json --out gift-box.png gift-box.sculta
+units("mm")
+
+# Board stock and satin
+def wine(m) = m | mat("Mulberry paper",color=(115/255,31/255,56/255),roughness=0.68)
+def cream(m) = m | mat("Warm ivory",color=(0.98,0.925,0.825),roughness=0.78)
+def gold(m) = m | mat("Champagne satin",color=(0.973,0.811,0.565),metallic=0.41,roughness=0.325)
+def foil(m) = m | mat("Foil",color=(0.975,0.772,0.465),metallic=0.74,roughness=0.23)
+def photo(m) = m | mat("Cotton white",color=(1,0.985,0.957),roughness=0.52)
+def tray(w,d,h,b) = box(w,d,h,z0=0) | shell(b,open_top=true)
+def panel(w,d,h,z) = box(w,d,h,z0=z)
+def ring(w,d,h,z,b) = panel(w,d,h,z) | cut(panel(w-2*b,d-2*b,h+2,z-1)) | bevel(vertical,1.25,3)
+
+# Double-wall base and removable presentation insert
+caseboard = wine(tray(200,170,102,3) | bevel(all,0.95,3)) | group("Base")
+lining = cream(tray(193,163,98,1.5) | bevel(all,0.45,2) | move(0,0,3)) | group("Base")
+plinth = cream(tray(189,159,61,2) | bevel(all,0.55,2) | rot(180,0,0) | move(0,0,65.5)) | group("Base")
+
+# Instant prints have an 80 x 100 mm face. Square exposure is offset 10 mm toward +Y.
+_card = photo(panel(80,100,1,-0.5) | bevel(all,0.28,2))
+image_a = _card | move(0,0,66) | group("Print1",pivot=(0,0,66))
+image_b = _card | move(0,0,67) | group("Print2",pivot=(0,0,67))
+image_c = _card | move(0,0,68) | group("Print3",pivot=(0,0,68))
+
+# Fitted cap with 1 mm running clearance and narrow inlaid edge band
+crown = wine(tray(208,178,22.3,2.55) | bevel(all,0.7,4) | rot(180,0,0) | move(0,0,106)) | group("Lid",pivot=(0,0,92))
+lid_inside = cream(panel(200.4,170.4,1.45,102) | bevel(all,0.3,2)) | group("Lid",pivot=(0,0,92))
+lid_hem = wine(ring(208,178,3,78,3)) | group("Lid",pivot=(0,0,92))
+lid_welt = foil(ring(208,178,2.7,81,3)) | group("Lid",pivot=(0,0,92))
+
+# Wide satin crossing both faces. Each band separates cleanly with its half of the box.
+def side(y) = gold(panel(27,1.4,77.4,0) | bevel(all,0.42,2) | move(0,y+0.7,0))
+band_front = side(85) | rot(0,0,180) | group("Base")
+band_rear = side(85) | group("Base")
+band_east = side(100) | rot(0,0,-90) | group("Base")
+band_west = side(100) | rot(0,0,90) | group("Base")
+def arc(r,t,a) = (r-0.35+(0.35+t)*sin(a),105.65+(0.35+t)*cos(a))
+def fold(r,t) = [arc(r,t,i*pi/16) for i in range(9)] + [(r+t,78)]
+def seam(r,t) = [(r+t,78)] + [arc(r,t,(8-i)*pi/16) for i in range(9)]
+def strap(r,m) = gold(extrude2d([(m,107.4)]+fold(r,1.4)+seam(r,0)+[(m,106)],-13.5,13.5) | rot(90,0,0) | smooth(43))
+lid_front = strap(89,13.5) | rot(0,0,-90) | group("Lid",pivot=(0,0,92))
+lid_rear = strap(89,13.5) | rot(0,0,90) | group("Lid",pivot=(0,0,92))
+lid_east = strap(104,0) | group("Lid",pivot=(0,0,92))
+lid_west = strap(104,0) | rot(0,0,180) | group("Lid",pivot=(0,0,92))
+
+# Bow. A cupped, tapering sheet follows each loop, biased slightly toward the front.
+def loop(r,k,f,s) = gold(sheet([[(s*(10+(r-8*u)*sin(a)+2.5*sin(2*a)), k*sin(a)+u*(7+11*sin(a))+3*sin(2*a), 125+7*cos(a)+11*sin(a)+14*sin(2*a)+f*u*sin(a)*sin(a)+((1-sin(a))*1.4*cos(1.8*pi*u)+1.1*sin(a)*u*u)*cos(a)) for u in [j/8 for j in range(-8,9)]] for a in [pi*i/52 for i in range(53)]],t=1.4) | smooth(56))
+_left = loop(63,10,6,-1)
+_right = loop(67,6,8,1)
+
+# Two swallowtail ends settle over the crown.
+def tip(t,u,r,d,f,s) = (s*(6+r*t+7*sin(pi*t)+u*(5+6*t)), -6-d*t-7*sin(1.7*pi*t)+u*(3+5*t), 111+f*pow(sin(pi*t),2)+2*sin(2*pi*t)+u*u+1.3*sin(2.5*pi*t)*u)
+def tail(r,d,f,s) = gold(sheet([[tip(t+0.125*abs(u)*pow(t,6),u,r,d,f,s) for u in [j/6 for j in range(-6,7)]] for t in [i/28 for i in range(29)]],t=1.4) | smooth(52))
+_ta = tail(53,63,7,-1)
+_tb = tail(62,55,9,1)
+# The soft cinched central knot meets all four ends.
+def cinch(a,w) = ((14.8+0.33*sin(0.67*w+0.45*sin(a))+0.4*pow(w/11,2))*cos(a), (13.2+0.42*cos(0.72*w+0.4*sin(a))+0.6*pow(w/11,2))*sin(a))
+_pucker = loft([(w,[cinch(a,w) for a in [i*pi/16 for i in range(32)]]) for w in [-11.5,-11,-10,-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8,9,10,11,11.5]]) | rot(0,90,0) | move(0,0,121.6)
+bow = gold(_pucker | add(_left) | add(_right) | add(_ta) | add(_tb) | cut(box(45,45,12,z0=95.4)) | smooth(56)) | group("Lid",pivot=(0,0,92))
