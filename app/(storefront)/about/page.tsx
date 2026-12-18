@@ -38,7 +38,7 @@ export default function AboutPage() {
             Today we turn your photographs into instant prints, posters, cards and other keepsakes,
             one conversation at a time.
           </p>
-          <p className="paper-signature">With love, {site.monogram}</p>
+          <p className="paper-signature">With love, {site.name}</p>
         </PageIntro>
         <StudioPhoto
           src="/studio/prints.webp"

@@ -24,7 +24,6 @@ export const site = {
   tagline: "Personalized memories, beautifully made.",
   secondaryLine: "Made for moments",
   established: 2025,
-  monogram: "A&S", // shown on the About page only (owner instruction)
   description:
     "Tinybox makes personalized photo gifts in Bengaluru — photo magazines, instant prints, wall posters, frames and keepsakes, shipped across India.",
   /** No domain is owned yet. Set NEXT_PUBLIC_SITE_URL once one is registered. */
