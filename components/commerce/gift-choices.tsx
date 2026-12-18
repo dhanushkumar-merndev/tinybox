@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { addOnsFor, MAX_QUANTITY, orderDraft, priceItem, subtotal, type BagLine } from "@/lib/bag";
 import { formatProductPrice, type Product } from "@/lib/catalogue";
 import { occasions } from "@/lib/whatsapp";
+import { Dropdown } from "@/components/ui/dropdown";
 import { WhatsAppIcon } from "./whatsapp-link";
 
 export function BagIcon({ size = 22 }: { size?: number }) {
@@ -141,10 +142,12 @@ export function GiftChoices({ product, initialVariant, initialOccasion, editing,
         </div>
         <div>
           <label className="gift-label" htmlFor={`${id}-occasion`}>Occasion <span>(optional)</span></label>
-          <select id={`${id}-occasion`} value={occasion} onChange={(e) => setOccasion(e.target.value)}>
-            <option value="">Choose an occasion</option>
-            {occasions.map((choice) => <option key={choice}>{choice}</option>)}
-          </select>
+          <Dropdown
+            id={`${id}-occasion`}
+            value={occasion}
+            options={[{ value: "", label: "Choose an occasion" }, ...occasions.map((choice) => ({ value: choice as string, label: choice }))]}
+            onChange={setOccasion}
+          />
         </div>
       </div>
       {!line && <p id={`${id}-error`} role="alert" className="gift-error">Enter a whole number from 1 to {MAX_QUANTITY}.</p>}

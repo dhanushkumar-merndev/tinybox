@@ -11,7 +11,7 @@ The owner requested implementation of the redesign. These decisions supersede th
 - Combine URL-based filters with a tab-scoped gift bag and quick order. Both WhatsApp paths open an editable draft to +91 7353779197. Final quotes and delivery are handled in conversation. No payment, automatic message, photo upload or shipping calculator.
 - Run a skippable first-visit unboxing with replay and one light transition. Use Sculta geometry, Three.js and GSAP on desktop. Phones play a compact render of the same scene. Honour reduced motion and data saving.
 - Use documented stock images and clearly identify generated catalogue mockups. Keep original photos without documented publication permission outside the public assets. See [ASSETS.md](ASSETS.md).
-- Scope covers the public storefront and model exports. Existing optional enquiry infrastructure remains separate. No staff dashboard, live database changes, external messaging or production deployment are included in this release.
+- Scope covers the public storefront and model exports. The Supabase enquiry endpoint, client and migration were removed on 18 December 2026; the site has no database or backend, and orders go through WhatsApp only. Sections 4–6 below are historical planning, not current architecture. No staff dashboard, live database changes, external messaging or production deployment are included in this release.
 
 ## Original planning specification · v1.0
 
@@ -395,3 +395,34 @@ A feature is done only when it satisfies its acceptance criteria, uses the appro
 
 Agent discovery note: this file is named Agent.md as requested. Some coding agents discover AGENTS.md automatically instead; if the selected agent requires that convention, rename or copy this specification to AGENTS.md at the repository root without diverging the two versions.
 
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->

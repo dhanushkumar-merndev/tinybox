@@ -171,14 +171,14 @@
 .gift-fields, .gift-actions { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 .gift-fields { align-items: end; margin-top: 20px; }
 .gift-fields > div { min-width: 0; }
-.gift-fields select, .gift-counter, .gift-copy textarea {
+.gift-counter, .gift-copy textarea {
   border: 1px solid var(--input-border);
   background: var(--surface);
   border-radius: var(--radius-control);
   font-size: 1rem;
   min-height: 46px;
 }
-.gift-fields select { width: 100%; padding-inline: 10px; cursor: pointer; }
+.gift-fields .dropdown__trigger { min-height: 46px; }
 .gift-counter {
   display: inline-flex;
   align-items: center;

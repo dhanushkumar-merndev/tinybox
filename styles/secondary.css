@@ -189,6 +189,23 @@
   width: 75%;
 }
 
+/* The letter slides up out of the envelope, then keeps a gentle bob; the
+   stamp, sparkles and wax seal shimmer out of step. */
+.paper-letter :is(.letter-rise, .letter-twinkle, .letter-seal) { transform-box: fill-box; transform-origin: center; }
+.letter-rise { animation: letter-rise 1.3s cubic-bezier(.2,.7,.2,1) .25s both, letter-bob 4.6s ease-in-out 1.55s infinite; }
+.letter-twinkle { animation: letter-twinkle 3.2s ease-in-out infinite; }
+.letter-twinkle--late { animation-delay: -1.6s; animation-duration: 3.8s; }
+.letter-twinkle--soft { animation-duration: 2.6s; }
+.letter-twinkle--stamp { animation-duration: 2.2s; animation-delay: 1.4s; }
+.letter-seal { animation: letter-seal 2.8s ease-in-out 1.6s infinite; }
+@keyframes letter-rise { from { transform: translateY(56px); } }
+@keyframes letter-bob { 50% { transform: translateY(-7px); } }
+@keyframes letter-twinkle { 50% { opacity: .3; transform: scale(.6) rotate(20deg); } }
+@keyframes letter-seal { 0%, 70%, 100% { transform: none; } 80% { transform: scale(1.12); } 90% { transform: scale(.97); } }
+@media (prefers-reduced-motion: reduce) {
+  .paper-letter :is(.letter-rise, .letter-twinkle, .letter-seal) { animation: none; }
+}
+
 .paper-policy nav {
   display: grid;
   margin-top: 28px;

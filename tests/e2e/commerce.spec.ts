@@ -38,7 +38,7 @@ test("filtered packs survive reload and carry their variant, price and occasion 
 
   const choices = main.getByRole("form", { name: /Choose your Wall posters/ });
   await expect(choices.getByRole("radio", { name: /A4 combo, 12 posters/ })).toBeChecked();
-  await expect(choices.getByRole("combobox", { name: /Occasion/ })).toHaveValue("Birthday");
+  await expect(choices.getByRole("combobox", { name: /Occasion/ })).toHaveText("Birthday");
   await choices.getByRole("button", { name: "Increase quantity" }).click();
   const draft = await readDraft(choices.getByRole("link", { name: /Order on WhatsApp/ }));
   expect(draft).toContain("2 × Wall posters (A4 combo, 12 posters) · Birthday — ₹798");
@@ -108,7 +108,11 @@ test("narrow-screen search recovery, keyboard zoom and starting prices", async (
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { name: "No gifts match your selection." })).toBeVisible();
   await main.getByRole("button", { name: "Show all gifts" }).click();
-  await main.getByRole("combobox", { name: "Sort gifts by" }).selectOption("price-asc");
+  const sort = main.getByRole("combobox", { name: "Sort gifts by" });
+  await sort.click();
+  await page.getByRole("option", { name: "Price, low to high" }).click();
+  await expect(sort).toHaveText("Price, low to high");
+  await expect(sort).toHaveAttribute("aria-expanded", "false");
   await expect(main.getByRole("article").first()).toContainText("Instant prints");
   await main.getByRole("link", { name: /Sticker prints/ }).click();
   const gallery = main.getByRole("group", { name: "Product gallery" });

@@ -7,6 +7,7 @@ import {
   facetKeys, formatINR, formats, readShopFilters, shopFacets, shopHref, shopResults, shopSorts,
   type ShopFacet, type ShopFilters,
 } from "@/lib/catalogue";
+import { Dropdown } from "@/components/ui/dropdown";
 import { ProductTile } from "./product-tile";
 
 const initial = readShopFilters(new URLSearchParams());
@@ -57,6 +58,8 @@ export function ShopResults() {
         <ShopSearch filters={filters} update={update} />
       </div>
 
+      {/* Formats, filters and sort stay under the header while browsing. */}
+      <div className="shop-bar">
       <nav aria-label="Gift formats" className="shop-formats">
         {[{ name: "All gifts", slug: "" }, ...formats].map(({ name, slug }) => (
           <Link
@@ -80,16 +83,13 @@ export function ShopResults() {
           {resultCount(total)}
           {filters.q && <span className="sr-only"> for “{filters.q}”</span>}
         </p>
-        <label className="shop-sort">
-          <span className="sr-only">Sort gifts by</span>
-          <select
-            value={filters.sort}
-            onChange={(event) => update({ sort: event.target.value as ShopFilters["sort"] })}
-          >
-            {shopSorts.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
-          </select>
-          <Caret />
-        </label>
+        <Dropdown
+          className="shop-sort" variant="plain" align="end" label="Sort gifts by"
+          value={filters.sort}
+          options={shopSorts.map(({ slug, name }) => ({ value: slug, label: name }))}
+          onChange={(sort) => update({ sort })}
+        />
+      </div>
       </div>
 
       {active.length > 0 && (
@@ -236,13 +236,15 @@ function ShopFilterSheet({ filters, update, count }: FilterProps & { count: numb
           </header>
 
           <div className="shop-sheet__body">
-            <label className="shop-sheet__format">
-              Gift format
-              <select value={draft.format} onChange={(event) => setDraft({ ...draft, format: event.target.value })}>
-                <option value="">All formats</option>
-                {formats.map(({ slug, name }) => <option key={slug} value={slug}>{name}</option>)}
-              </select>
-            </label>
+            <div className="shop-sheet__format">
+              <label htmlFor="shop-sheet-format">Gift format</label>
+              <Dropdown
+                id="shop-sheet-format"
+                value={draft.format}
+                options={[{ value: "", label: "All formats" }, ...formats.map(({ slug, name }) => ({ value: slug as string, label: name }))]}
+                onChange={(format) => setDraft({ ...draft, format })}
+              />
+            </div>
             <fieldset>
               <legend>Price per item or pack</legend>
               <div className="shop-budget">
@@ -295,14 +297,6 @@ function Cross() {
   return (
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
       <path d="m4 4 12 12M4 16 16 4" />
-    </svg>
-  );
-}
-
-function Caret() {
-  return (
-    <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-      <path d="m4 7 6 6 6-6" />
     </svg>
   );
 }

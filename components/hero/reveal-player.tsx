@@ -15,13 +15,38 @@ export function RevealPlayer() {
     const dialog = panel.current!;
     const stage = dialog.querySelector("canvas")!;
     const film = dialog.querySelector("video")!;
+    const art = dialog.querySelector<HTMLElement>(".unboxing-art")!;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const saveData = (navigator as Navigator & {connection?: {saveData?:boolean}}).connection?.saveData;
     let run = 0;
     let dispose: (() => void) | undefined;
     let stop: (() => void) | undefined;
+    let flight: Animation | undefined;
+    let heroPhoto: HTMLElement | undefined;
     let timer: number;
     let frame: number;
+
+    // At the peak of the white flash, swap to the open-gift still the hero
+    // uses and fly it onto the hero photo, so the intro lands on the page.
+    // Returns false when the hero photo is not on screen (plain fade instead).
+    function reveal(current: number) {
+      if (current !== run) return false;
+      const target = document.querySelector<HTMLElement>(".hero-photo");
+      const to = target?.getBoundingClientRect();
+      if (!target || !to || !to.width || to.bottom < 0 || to.top > innerHeight) return false;
+      const from = art.getBoundingClientRect();
+      heroPhoto = target;
+      target.style.visibility = "hidden";
+      dialog.dataset.reveal = "";
+      clearTimeout(timer);
+      timer = window.setTimeout(finish, 1700);
+      flight = art.animate([
+        { transform: "none" },
+        { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width})` },
+      ], { duration: 1000, easing: "cubic-bezier(.55,0,.2,1)", fill: "forwards" });
+      flight.onfinish = () => { if (current === run) finish(); };
+      return true;
+    }
 
     function finish() {
       run++;
@@ -32,6 +57,11 @@ export function RevealPlayer() {
       dispose?.();
       dispose = undefined;
       if (dialog.open) dialog.close();
+      flight?.cancel();
+      flight = undefined;
+      if (heroPhoto) heroPhoto.style.visibility = "";
+      heroPhoto = undefined;
+      dialog.removeAttribute("data-reveal");
       dialog.removeAttribute("data-playing");
       dialog.removeAttribute("data-bloom");
       stage.style.opacity = "";
@@ -60,7 +90,7 @@ export function RevealPlayer() {
           if (film.currentTime >= 2.04 || film.ended) {
             dialog.dataset.bloom = "";
             clearTimeout(timer);
-            timer = window.setTimeout(finish, 1150);
+            timer = window.setTimeout(finish, 1500); // replaced once the flash peaks
           } else frame = requestAnimationFrame(track);
         };
         track();
@@ -92,7 +122,8 @@ export function RevealPlayer() {
         stage.style.opacity = "1";
         dialog.dataset.playing = "";
         const clock = { seconds: 0 };
-        const timeline = gsap.timeline({ onComplete: finish });
+        // When the flight starts, it (not the timeline) ends the intro.
+        const timeline = gsap.timeline({ onComplete: () => { if (!dialog.hasAttribute("data-reveal")) finish(); } });
         stop = () => timeline.kill();
         timeline.to(clock, {
           seconds: 2.54, duration: 2.54, ease: "none",
@@ -103,6 +134,17 @@ export function RevealPlayer() {
         if (current === run) await playFilm(current);
       }
     }
+    // Start the landing only when the white exposure has fully peaked, so the
+    // swap to the still is never visible, however late frames arrive.
+    const light = dialog.querySelector<HTMLElement>(".unboxing-light")!;
+    const flashed = (e: AnimationEvent) => {
+      if (e.animationName !== "full-exposure" || !dialog.hasAttribute("data-bloom") || dialog.hasAttribute("data-reveal")) return;
+      if (!reveal(run)) {
+        clearTimeout(timer);
+        timer = window.setTimeout(finish, 850);
+      }
+    };
+    light.addEventListener("animationend", flashed);
     play.current = start;
     const visibility = () => { if (document.hidden) finish(); };
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") finish(); };
@@ -128,6 +170,7 @@ export function RevealPlayer() {
       dialog.querySelector("button")?.removeEventListener("click", finish);
       stage.removeEventListener("webglcontextlost", finish);
       reduce.removeEventListener("change", finish);
+      light.removeEventListener("animationend", flashed);
       finish();
     };
   }, []);
@@ -147,6 +190,11 @@ export function RevealPlayer() {
           </picture>
           <video muted playsInline preload="none" disablePictureInPicture />
           <canvas />
+          {/* Same sources as the hero photo, so the landing is seamless. */}
+          <picture className="unboxing-final">
+            <source media="(max-width: 760px)" srcSet="/studio/unwrapped-small.webp" />
+            <img src="/studio/unwrapped.webp" width="1680" height="1200" alt="" decoding="async" />
+          </picture>
           {Array.from({ length: 26 }, (_, i) => (
             <i key={i} style={{ rotate: `${i * 137.5}deg`, animationDelay: `${1.08 + (i % 7) * .091}s`, animationDuration: `${.65 + (i % 5) * .114}s` }} />
           ))}

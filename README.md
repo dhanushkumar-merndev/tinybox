@@ -13,7 +13,7 @@ pnpm dev
 
 Open [the homepage](http://localhost:3000) or go directly to [the shop](http://localhost:3000/shop). Select **Replay unboxing** on the homepage to view the animation again. Reduced motion skips the sequence.
 
-The catalogue and WhatsApp links work without credentials. Keep `NEXT_PUBLIC_SITE_URL` unset until an approved HTTPS domain exists. Preview builds exclude local product URLs from WhatsApp drafts and request no indexing. The existing Supabase enquiry endpoint needs separate configuration. No database migration or deployment is needed for this preview.
+The catalogue and WhatsApp links work without credentials. Keep `NEXT_PUBLIC_SITE_URL` unset until an approved HTTPS domain exists. Preview builds exclude local product URLs from WhatsApp drafts and request no indexing. The site has no database or backend: orders go through WhatsApp only.
 
 ## Maintain the storefront
 

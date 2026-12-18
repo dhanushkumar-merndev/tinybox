@@ -4,7 +4,7 @@ import { chromium } from "@playwright/test";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import ts from "typescript";
 
@@ -27,7 +27,7 @@ try {
   await page.goto("http://gift.local/");
   await page.exposeFunction("saveFrame", (i, data) =>
     writeFile(join(directory, i + ".png"), Buffer.from(data, "base64")));
-  const frames = await page.evaluate(async () => {
+  const { images: frames, layers } = await page.evaluate(async () => {
     const canvas = document.createElement("canvas");
     const { createGiftScene } = await import("/scene.js");
     const stage = await createGiftScene(canvas);
@@ -40,6 +40,17 @@ try {
       stage.frame(t);
       images.push(canvas.toDataURL("image/webp", .83).split(",")[1]);
     }
+    // Separate layers of the open gift for the floating hero (box stays put).
+    const layers = {};
+    for (const part of ["base", "lid", "print1", "print2", "print3"]) {
+      stage.isolate(part);
+      for (const [suffix, width, height, quality] of [["", 1680, 1200, .85], ["-small", 756, 540, .83]]) {
+        stage.resize(width, height);
+        stage.frame(3.2);
+        layers[part + suffix] = canvas.toDataURL("image/webp", quality).split(",")[1];
+      }
+    }
+    stage.isolate(null);
     // Encode an inexpensive foreground animation from the real 3D timeline for phones.
     const film = document.createElement("canvas");
     film.width = 840;
@@ -57,10 +68,14 @@ try {
       await window.saveFrame(i, film.toDataURL().split(",")[1]);
     }
     stage.dispose();
-    return images;
+    return { images, layers };
   });
   for (const [i, name] of ["wrapped", "wrapped-small", "unwrapped", "unwrapped-small"].entries()) {
     await writeFile(`public/studio/${name}.webp`, Buffer.from(frames[i], "base64"));
+  }
+  await mkdir("public/studio/layers", { recursive: true });
+  for (const [name, data] of Object.entries(layers)) {
+    await writeFile(`public/studio/layers/${name}.webp`, Buffer.from(data, "base64"));
   }
   execFileSync("ffmpeg", ["-v", "error", "-framerate", "24", "-i", join(directory, "%d.png"),
     "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "21", "-movflags", "+faststart",

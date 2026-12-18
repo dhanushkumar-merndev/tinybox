@@ -240,5 +240,27 @@ export async function createGiftScene(canvas: HTMLCanvasElement) {
     env.dispose();
     renderer.dispose();
   }
-  return { frame, resize, dispose };
+  // Render-time only (scripts/render-gift.mjs): show one part so the hero can
+  // animate the lid and each print separately. Hidden parts still cast their
+  // shadows; the box writes depth so prints dipping into it stay clipped.
+  const hiddenMaterial = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  const depthMaterial = new THREE.MeshBasicMaterial({ colorWrite: false });
+  const originals = new Map<THREE.Mesh, THREE.Material | THREE.Material[]>();
+  function isolate(part: "base" | "lid" | "print1" | "print2" | "print3" | null) {
+    originals.forEach((material, mesh) => { mesh.material = material; });
+    originals.clear();
+    if (!part) return;
+    const roots: THREE.Object3D[] = part === "base" ? [base, shade, floor]
+      : part === "lid" ? [lid, bow] : [cards[+part.slice(5) - 1]];
+    const keep = new Set<THREE.Object3D>();
+    roots.forEach(root => root.traverse(obj => keep.add(obj)));
+    const occluders = new Set<THREE.Object3D>();
+    base.traverse(obj => occluders.add(obj));
+    scene.traverse(obj => {
+      if (!(obj instanceof THREE.Mesh) || keep.has(obj) || obj === haze) return;
+      originals.set(obj, obj.material);
+      obj.material = occluders.has(obj) ? depthMaterial : hiddenMaterial;
+    });
+  }
+  return { frame, resize, dispose, isolate };
 }
