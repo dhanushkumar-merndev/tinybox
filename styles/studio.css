@@ -190,3 +190,69 @@ button:disabled { cursor: not-allowed; }
   .dropdown__list:popover-open { animation: none; }
   .dropdown__caret { transition: none; }
 }
+
+/* Occasions: three real Tinybox prints, fanned like photos on a table. */
+.moments-art { position: relative; aspect-ratio: 1.18; }
+.occasion-print {
+  position: absolute; width: 44%; margin: 0;
+  padding: 3.2% 3.2% 0; background: #fffdf9;
+  box-shadow: 0 1px 2px rgb(60 20 30 / .12), 0 14px 30px -14px rgb(60 20 30 / .35);
+  transition: rotate .4s var(--ease-out), translate .4s var(--ease-out);
+}
+.occasion-photo { position: relative; aspect-ratio: 4/5; overflow: hidden; background: var(--blush-surface); }
+.occasion-photo img { object-fit: cover; }
+.occasion-print figcaption {
+  font: italic 500 clamp(17px,1.6vw,24px)/1 var(--serif); color: var(--primary);
+  text-align: center; padding: .55em 0 .65em;
+}
+.occasion-print--1 { left: 0; top: 9%; rotate: -7deg; z-index: 1; }
+.occasion-print--2 { left: 28%; top: 0; rotate: 2deg; z-index: 3; }
+.occasion-print--3 { right: 0; top: 13%; rotate: 8deg; z-index: 2; }
+.moments-art:hover .occasion-print--1 { rotate: -9deg; translate: -6px 0; }
+.moments-art:hover .occasion-print--3 { rotate: 10deg; translate: 6px 0; }
+
+/* Instagram strip: real product shots, scrolls sideways on small screens. */
+.insta-section { padding-block: var(--section-gap); background: #f6eee3; }
+.insta-section .more-link span { font-size: 16px; }
+.insta-strip {
+  display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: clamp(10px,1.2vw,18px);
+  max-width: var(--content-max, 1440px); margin-inline: auto; padding-inline: var(--gutter);
+}
+.insta-strip a { display: block; position: relative; color: var(--primary); }
+.insta-photo { position: relative; aspect-ratio: 4/5; overflow: hidden; border-radius: 2px; background: var(--blush-surface); }
+.insta-photo img { object-fit: cover; transition: scale .42s var(--ease-out); }
+.insta-strip a:hover img { scale: 1.04; }
+.insta-label { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; font-size: 13px; font-weight: 500; }
+.insta-strip a:hover .insta-label { text-decoration: underline; text-underline-offset: 5px; }
+
+/* Customer quotes */
+.kind-words { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(14px,1.55vw,24px); }
+.kind-words figure {
+  height: 100%; margin: 0; display: flex; flex-direction: column;
+  padding: clamp(22px,2.2vw,34px); background: #fffdf9; border: 1px solid var(--border); border-radius: 2px;
+}
+.kind-mark { font: 500 64px/.6 var(--serif); color: #b88744; height: 28px; }
+.kind-words blockquote { flex: 1; margin: 0 0 22px; }
+.kind-words blockquote p { font: 500 clamp(21px,1.7vw,26px)/1.32 var(--serif); color: var(--primary); text-wrap: pretty; }
+.kind-words figcaption { display: grid; gap: 2px; border-top: 1px solid var(--border); padding-top: 14px; font-size: 13px; }
+.kind-words figcaption span:first-child { font-weight: 600; color: var(--primary); }
+.kind-words figcaption span:last-child { color: var(--muted-foreground); }
+
+@media (max-width: 1023px) {
+  .kind-words { grid-template-columns: 1fr 1fr; }
+  .insta-strip { grid-template-columns: repeat(3, minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .moments-art { aspect-ratio: 1.12; width: min(100%, 460px); margin-inline: auto; }
+  .occasion-print figcaption { font-size: clamp(14px,4.2vw,19px); }
+  .kind-words { grid-template-columns: 1fr; }
+  .insta-strip {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    scroll-padding-inline: var(--gutter); padding-bottom: 4px;
+  }
+  .insta-strip::-webkit-scrollbar { display: none; }
+  .insta-strip li { flex: 0 0 min(62vw, 260px); scroll-snap-align: start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .occasion-print, .insta-photo img { transition: none; }
+}

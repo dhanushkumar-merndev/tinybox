@@ -6,6 +6,11 @@ import { useLayoutEffect, useRef } from "react";
 const INTRO_KEY = "tinybox.opened.v1";
 let opened = false;
 
+/** Drop the pre-hydration cover set by the inline script in app/layout.tsx. */
+function uncover() {
+  document.documentElement.removeAttribute("data-intro");
+}
+
 /** Loading this island never gates the storefront, even if the GPU is unavailable. */
 export function RevealPlayer() {
   const panel = useRef<HTMLDialogElement>(null);
@@ -100,9 +105,10 @@ export function RevealPlayer() {
     }
 
     async function start() {
-      if (reduce.matches || dialog.open) return;
+      if (reduce.matches || dialog.open) return uncover();
       const current = ++run;
       dialog.showModal();
+      uncover();
       opened = true;
       try { sessionStorage.setItem(INTRO_KEY, "1"); } catch { /* in-memory flag still works */ }
       timer = window.setTimeout(finish, 2000);
@@ -158,9 +164,11 @@ export function RevealPlayer() {
     reduce.addEventListener("change", finish);
     let seen = opened;
     try { seen ||= sessionStorage.getItem(INTRO_KEY) === "1"; } catch { /* private mode */ }
+    // Until the dialog opens, the cover from the inline script in app/layout.tsx
+    // shows the same first frame, so the page never appears before the box.
     if (!seen && !saveData && !location.hash && !window.scrollY && !document.hidden) {
       frame = requestAnimationFrame(start);
-    }
+    } else uncover();
     return () => {
       document.removeEventListener("visibilitychange", visibility);
       dialog.removeEventListener("keydown", key);
@@ -172,6 +180,8 @@ export function RevealPlayer() {
       reduce.removeEventListener("change", finish);
       light.removeEventListener("animationend", flashed);
       finish();
+      // A Strict Mode remount keeps the dialog and reopens it; leaving Home does not.
+      setTimeout(() => { if (!dialog.isConnected) uncover(); });
     };
   }, []);
   return (

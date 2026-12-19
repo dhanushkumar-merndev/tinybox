@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/editorial/page-intro";
 import { ButtonLink, buttonClasses } from "@/components/ui/button";
+import { Testimonials } from "@/components/editorial/testimonials";
 import { site } from "@/lib/site";
+import { testimonials } from "@/lib/social";
 
 export const metadata: Metadata = {
   title: "Reviews",
-  description: `Read customer feedback in the Customer reviews highlight on ${site.name}’s Instagram profile.`,
+  description: `What customers said after opening their ${site.name} gifts, from the Customer reviews highlight on Instagram.`,
 };
 
 function Letter() {
@@ -50,8 +52,8 @@ export default function ReviewsPage() {
       <div className="paper-spread paper-spread--reviews">
         <PageIntro eyebrow="Customer reviews" title={<>Kind <em>words</em></>}>
           <p>
-            You can read notes from our customers on Instagram. Open the “Customer reviews”
-            highlight on {site.instagram.handle} to see what they shared.
+            These are messages customers sent us after their gifts arrived. You can see the
+            originals, with their photos, in the “Customer reviews” highlight on {site.instagram.handle}.
           </p>
           <div className="paper-actions">
             <a href={site.instagram.href} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>
@@ -63,6 +65,13 @@ export default function ReviewsPage() {
         </PageIntro>
         <Letter />
       </div>
+      <section className="section" aria-labelledby="words-heading">
+        <div className="studio-heading">
+          <h2 id="words-heading">In their <em>own words</em></h2>
+        </div>
+        <Testimonials items={testimonials} />
+        <p className="sample-note">Quoted as written, without emoji. Names are left out for privacy.</p>
+      </section>
     </div>
   );
 }

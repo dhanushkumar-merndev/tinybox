@@ -13,6 +13,12 @@ The owner requested implementation of the redesign. These decisions supersede th
 - Use documented stock images and clearly identify generated catalogue mockups. Keep original photos without documented publication permission outside the public assets. See [ASSETS.md](ASSETS.md).
 - Scope covers the public storefront and model exports. The Supabase enquiry endpoint, client and migration were removed on 18 December 2026; the site has no database or backend, and orders go through WhatsApp only. Sections 4–6 below are historical planning, not current architecture. No staff dashboard, live database changes, external messaging or production deployment are included in this release.
 
+## Owner request · 19 December 2026
+
+- Home and Reviews now use real Tinybox work from @tinybox.x, at the owner's request. Photos in `public/instagram/` are the owner's own product shots from `References/pRODUCTS`, the same ones posted on Instagram. Customer quotes come from the "Customer reviews" highlight, copied as written without emoji and without names. The data and its sources are in `lib/social.ts`; never add a quote that did not come from a customer.
+- The occasions section shows three real prints (birthday, anniversary and wedding) in place of the stock photo.
+- On a first Home visit an inline script in `app/layout.tsx` covers the page with the closed box before the first paint, so the unboxing always appears before the home page.
+
 ## Original planning specification · v1.0
 
 ## 0\. Agent operating contract

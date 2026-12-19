@@ -4,6 +4,7 @@ The server-rendered homepage includes a still of the open gift. On the first eli
 
 - `gift-scene.ts` loads the [Sculta GLB](../../models/tinybox-gift-box/README.md), textures the prints, lights the box and poses the lid and print groups using elapsed seconds.
 - `reveal-player.tsx` loads Three.js and GSAP on demand. For viewports up to 760 CSS pixels or browsers without WebGL 2 it plays the silent 840 × 600 render at 24 fps. The CSS transition is applied separately to cover the full viewport.
+- An inline script in `app/layout.tsx` runs while the HTML is parsed. On an eligible first Home visit it sets `data-intro` on `<html>`, and `styles/hero.css` then shows the closed dialog with the wrapped box before the first paint, so the page never shows first. The player removes the attribute once the dialog opens, or straight away when it won't play. If scripts never load, the cover fades out after 7 seconds. Keep the script's checks in step with `reveal-player.tsx`.
 - Skip, Escape, wheel, touch scrolling, a hidden tab or reduced motion ends playback. Data saver and anchor navigation suppress automatic playback. Loading and playback failures release the dialog. The page is usable without animation.
 
 ## Refresh the renders

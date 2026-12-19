@@ -75,3 +75,18 @@ test("phone reveal plays the compact 3D render and releases it after playback", 
   await expect(intro.locator("video")).not.toHaveAttribute("src");
   expect(assets).toEqual([]);
 });
+
+test("the closed box covers Home before any script runs, and only there", async ({page}) => {
+  await page.route(url => url.pathname.endsWith(".js"), route => route.abort());
+  await page.goto("/", { waitUntil: "domcontentloaded" });
+  const cover = page.locator("dialog.unboxing");
+  await expect(cover).toBeVisible();
+  await expect(cover).not.toHaveAttribute("open");
+  // The page never shows first: the cover sits above the header.
+  const top = await page.evaluate(() => document.elementFromPoint(innerWidth / 2, 20)?.closest("dialog") !== null);
+  expect(top).toBe(true);
+  // Fail-safe: without scripts it gives way on its own.
+  await expect(cover).toBeHidden({ timeout: 9000 });
+  await page.goto("/shop", { waitUntil: "domcontentloaded" });
+  await expect(page.locator("html")).not.toHaveAttribute("data-intro");
+});

@@ -4,11 +4,15 @@ import { ProductTile } from "@/components/commerce/product-tile";
 import { WhatsAppLink } from "@/components/commerce/whatsapp-link";
 import { Sparkle } from "@/components/editorial/brand-motif";
 import { FaqList } from "@/components/editorial/faq-list";
+import { InstagramStrip } from "@/components/editorial/instagram-strip";
 import { OrderingSteps } from "@/components/editorial/ordering-steps";
+import { Testimonials } from "@/components/editorial/testimonials";
 import { Hero, Arrow } from "@/components/hero/hero";
 import { Reveal } from "@/components/motion/reveal";
 import { getProduct, shopOccasions, formatINR } from "@/lib/catalogue";
 import { faqs } from "@/lib/faq";
+import { site } from "@/lib/site";
+import { instagramPosts, occasionPrints, testimonials } from "@/lib/social";
 
 const categories = [
   ["prints", "Prints & strips", "polaroids"],
@@ -46,7 +50,14 @@ export default function HomePage() {
       <section id="occasions" aria-labelledby="occasion-heading" className="moments">
         <div className="container-page moments-inside">
           <Reveal className="moments-art">
-            <Image src="/studio/prints.webp" alt="Three instant prints of favourite summer places" width={1250} height={830} sizes="(max-width: 760px) 100vw, 50vw" />
+            {occasionPrints.map((print, i) => (
+              <figure key={print.caption} className={`occasion-print occasion-print--${i + 1}`}>
+                <div className="occasion-photo">
+                  <Image src={print.src} alt={print.alt} fill sizes="(max-width: 760px) 42vw, 20vw" />
+                </div>
+                <figcaption>{print.caption}</figcaption>
+              </figure>
+            ))}
           </Reveal>
           <div>
             <p className="tiny-label"><Sparkle /> Shop by occasion</p>
@@ -86,6 +97,20 @@ export default function HomePage() {
           </Reveal>
         </div>
       </section>
+      <section className="insta-section" aria-labelledby="insta-heading">
+        <div className="container-page">
+          <div className="studio-heading">
+            <div>
+              <p className="tiny-label"><Sparkle /> {site.instagram.handle}</p>
+              <h2 id="insta-heading" className="mt-3">Real gifts, <em>real people</em></h2>
+            </div>
+            <a href={site.instagram.href} target="_blank" rel="noopener noreferrer" className="more-link">
+              Follow on Instagram <span aria-hidden="true">↗</span><span className="sr-only">(opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+        <InstagramStrip posts={instagramPosts} />
+      </section>
       <section id="how-to-order" aria-labelledby="order-heading" className="container-page section">
         <div className="studio-heading"><h2 id="order-heading">How it <em>works</em></h2></div>
         <OrderingSteps />
@@ -100,12 +125,12 @@ export default function HomePage() {
           <FaqList items={faqs} />
         </div>
       </section>
-      <section className="container-page review-close">
-        <div>
-          <h2>From the people <em>who opened them.</em></h2>
-          <p>Read customer feedback in our Instagram highlights.</p>
+      <section className="container-page section" aria-labelledby="kind-heading">
+        <div className="studio-heading">
+          <h2 id="kind-heading">From the people <em>who opened them.</em></h2>
+          <Link href="/reviews" className="more-link">All reviews <Arrow /></Link>
         </div>
-        <Link href="/reviews" className="more-link">Customer reviews <Arrow /></Link>
+        <Testimonials items={testimonials.slice(0, 3)} />
       </section>
     </>
   );

@@ -32,13 +32,24 @@ export const metadata: Metadata = {
   robots: site.hasPublicDomain ? undefined : { index: false, follow: false },
 };
 
+/**
+ * Runs while the HTML is parsed, before first paint. On a first Home visit it
+ * marks <html data-intro> so the unboxing covers the page from the very first
+ * frame instead of appearing after hydration (see components/hero/README.md).
+ * Keep these checks in step with reveal-player.tsx.
+ */
+const introScript = `(function(){try{var d=document.documentElement,n=navigator.connection;if(location.pathname!=="/"||location.hash||sessionStorage.getItem("tinybox.opened.v1")==="1"||(n&&n.saveData)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.setAttribute("data-intro","")}catch(e){}})()`;
+
 export const viewport: Viewport = {
   themeColor: "#5c1b2f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${cormorant.variable} ${montserrat.variable} h-full antialiased`}>
+    <html lang="en-IN" className={`${cormorant.variable} ${montserrat.variable} h-full antialiased`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );

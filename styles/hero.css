@@ -64,6 +64,17 @@
   background: radial-gradient(ellipse at 48% 40%,#9c4257,#56162d 55%,#2d0d1a);
 }
 .unboxing::backdrop { background-color: transparent; }
+/* Before hydration on a first Home visit (html[data-intro], set by the inline
+   script in app/layout.tsx) the closed dialog already covers the page with the
+   intro's first frame, so the box appears first. It gives way on its own after
+   a few seconds in case the script bundle never loads. */
+:root[data-intro] .home-hero { z-index: 2147483647; }
+:root[data-intro] .unboxing:not([open]) {
+  display: grid; place-items: center; z-index: 2147483647;
+  animation: intro-failsafe .4s 7s both;
+}
+:root[data-intro] .unboxing:not([open]) .skip-gift { visibility: hidden; }
+@keyframes intro-failsafe { to { opacity: 0; visibility: hidden; } }
 .unboxing[open] { display: grid; place-items: center; }
 .unboxing-art {
   width: min(96vw, 118svh, 1050px);
